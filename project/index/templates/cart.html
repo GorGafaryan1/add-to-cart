@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<title>Cart</title>
+<link rel="stylesheet" href="{% static 'cartt.css' %}">
+<body>
+
+{% if products %}
+<div class="cart-container">
+    <h1>🛒 My Cart</h1>
+    <div class="cart-items">
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: rgb(193, 13, 13);">{{message}}</p>
+            {% endfor %}
+        {% endif %}
+        {% for product in products %}
+            <div class="cart-item" id="cart-item{{product.id}}">
+                <div class="item-image">
+                    <img src="{{product.image.url}}" alt="product">
+                </div>
+                <div class="item-info">
+                    <h3>{{product.name}}</h3>
+                    <p>Price: ${{product.price}}</p>
+                </div>
+                <div class="quantity">
+                    <form method="POST" action="{% url 'plus_or_minus' product.id %}">
+                        {% csrf_token %}
+                        <button name="action" value="minus">-</button>
+                        <span>{{product.quantity}}</span>
+                        <button name="action" value="plus">+</button>
+                    </form>
+                </div>
+
+                <div class="total">
+                    ${{product.price_received}}
+                </div>
+                <form method="POST" action="{% url 'remove_product' product.id %}">
+                    {% csrf_token %}
+                    <button class="remove-btn">Remove</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="cart-summary">
+        <h2>Total: ${{total}}</h2>
+        <form action="{% url 'clear_cart' %}" method="POST">
+            {% csrf_token %}
+            <button class="checkout-btn">Remove products</button>
+        </form>
+    </button>
+    </div>
+</div>
+{% else %}
+<h1>Զամբյուղը դատարկ է</h1>
+<h1><a href="{% url 'index' %}">Գնացեք գնումրեն անելու</a></h1>
+{% endif %}
+</body>
+
+{% endblock %}

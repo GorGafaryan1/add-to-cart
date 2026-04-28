@@ -1,0 +1,89 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* MESSAGES */
+p {
+    text-align: center;
+    font-weight: bold;
+}
+nav ul{
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+
+}
+nav ul li{
+    padding: 0px 20px 0px 20px;
+    
+}
+/* SECTION GRID */
+section {
+    width: 90%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+section div {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+section div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* IMAGE */
+section img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* PRODUCT NAME */
+section h4 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+}
+
+/* PRICE */
+section h5 {
+    margin: 5px 0;
+    color: #333;
+}
+
+/* OLD PRICE */
+section del {
+    color: #999;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+button:hover {
+    background: #2980b9;
+}
